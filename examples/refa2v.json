@@ -1,0 +1,12 @@
+[
+  {
+    "image": "portrait.png",
+    "audio": "mandarin.wav",
+    "output": "output/realita-trial.mp4",
+    "width": 384,
+    "height": 576,
+    "seed": 42,
+    "prompt": "An adult speaker in a medium close-up. Natural lighting, visible lips and stable camera. The speaker follows the supplied Mandarin audio.",
+    "motion": "Speak to camera with natural blinking and a small nod. Keep face, crop and background steady."
+  }
+]

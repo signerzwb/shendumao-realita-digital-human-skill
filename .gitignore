@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+models/
+output/
+t8/
+*.gguf
+*.safetensors
+*.wav
+*.mp4
+*.part
+*.merge
+my-trial.json
