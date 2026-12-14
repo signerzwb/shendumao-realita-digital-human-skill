@@ -1,11 +1,13 @@
 ---
 name: shendumao-realita-digital-human-skill
-description: 在 Windows 单卡 NVIDIA 电脑安装并试跑 SenseNova Realita V1.0。用于下载并校验 Q4_0 权重，使用单图与录音生成本地数字人视频，核对口型、分段首响、完整耗时以及显存。测试路径基于 T8 v1.0.0，强调本地 RefA2V。
+description: 在 Windows 单卡 NVIDIA 电脑安装并试跑商汤 SenseNova Realita V1.0。下载并校验 LightX2V Q4_0 权重，直接调用 T8star v1.0.0 的本地推理代码进行 RefA2V，核对口型、首段预览、完整耗时和显存。
 ---
 
 # SenseNova Realita 本地数字人
 
-Realita 是基于 MiniMax H3 Ref2VA 微调的独立主模型。此 Skill 使用 T8 v1.0.0 的本地推理和 Q4_0 权重，从一张参考图与一段录音生成 MP4。只在用户明确要运行 Realita 时提交生成，先确认素材、输出位置和 GPU 是否有空。
+商汤 SenseNova 基于 MiniMax H3 Ref2VA 微调并发布 Realita V1.0。此 Skill 使用 LightX2V 的 Q4_0 GGUF 权重与 T8star v1.0.0 的 Python 推理代码，从一张参考图和一段录音生成 MP4。T8star 的代码基于商汤推理实现做了 Windows 与 ComfyUI 适配，本仓库提供安装、校验和批量试片脚本。各方出处见 [README](README.md#项目来源与本机测试路径)。
+
+只在用户明确要运行 Realita 时提交生成，先确认素材、输出位置和 GPU 是否有空。
 
 ## 安装
 
@@ -18,7 +20,7 @@ Realita 是基于 MiniMax H3 Ref2VA 微调的独立主模型。此 Skill 使用 
 
 - 复制 [示例任务](examples/refa2v.json)，替换图片、录音、提示词及输出路径。路径相对任务 JSON。先用一个口部清楚的半身正面、一句约 5 秒的独立录音。输出宽高是 32 的倍数，先用 384 × 576 或接近参考图纵横比的短片。
 - 运行 `scripts/render.py --t8 <checkout> --models <parent> --manifest <job.json> --check` 核对当前输入和运行环境。去掉 `--check` 才生成。默认逐块加载，适合显存有限或卡上还有常驻服务的环境。先检查正在运行的任务，必要时等空闲；不要为试片中断其它服务。
-- RefA2V 用录音提供本次台词。要用参考音色生成新台词，转到 T8 的 RefA2VA 工作流；要从文本生成画面和声音，转到 Ref2VA。直接用 [T8 的 ComfyUI 示例](https://github.com/T8mars/Comfyui-SenseNova-Realita-T8/tree/v1.0.0/example_workflows) 可获得节点版。
+- RefA2V 用录音提供本次台词。要用参考音色生成新台词，转到 RefA2VA；要从文本生成画面和声音，转到 Ref2VA。需要手动操作时，可以用 [T8star 的 ComfyUI 节点和示例工作流](https://github.com/T8mars/Comfyui-SenseNova-Realita-T8/tree/main/example_workflows)。本仓库的 `render.py` 直接调用同项目下的 Python 推理代码。
 - 记录首段预览与完整出片的耗时，高分辨率和连续热启动分别标注。用 FFprobe 核对分辨率、帧数、音视频时长，用 FFmpeg 全片解码。查看视频中脸、口型、手部、背景与期望动作。日志中的音轨时长一致与生成成功不能代替口型审看。
 
 ## 常见故障

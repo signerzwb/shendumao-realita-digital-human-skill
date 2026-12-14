@@ -1,6 +1,16 @@
 # 神都猫 · H3 数字人本地试片 Skill
 
-在 Windows 使用 SenseNova Realita V1.0 与 T8 运行引擎，由一张图片和一段录音生成有声数字人视频。可把这个仓库交给 Codex 等智能体，并让它读取 [SKILL.md](SKILL.md) 进行检查、安装与试片。
+在 Windows 使用商汤 SenseNova Realita V1.0，由一张图片和一段录音生成有声数字人视频。可把这个仓库交给 Codex 等智能体，并让它读取 [SKILL.md](SKILL.md) 进行检查、安装与试片。
+
+## 项目来源与本机测试路径
+
+| 作者或项目 | 本期使用的成果 |
+| --- | --- |
+| [MiniMax](https://huggingface.co/MiniMaxAI/MiniMax-H3) | H3 Ref2VA 为 Realita 的底座。 |
+| [商汤 SenseNova](https://github.com/OpenSenseNova/SenseNova-Realita) | 基于 H3 微调并发布 Realita V1.0 主模型与推理实现。 |
+| [LightX2V](https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-GGUF) | 发布主模型、文本编码器及视频 VAE 的 Q4_0 GGUF 量化权重。本机从魔搭下载。 |
+| [T8star](https://github.com/T8mars/Comfyui-SenseNova-Realita-T8/releases/tag/v1.0.0) | 基于商汤推理实现提供 Windows 工作台、ComfyUI 节点与示例工作流。本仓库用其 v1.0.0 的 Python 推理代码直接执行 RefA2V。 |
+| 神都猫 | 编写安装、下载校验、批量试片和记录耗时的脚本，完成单卡 3090 实测与展示。 |
 
 ## 安装和试片
 
@@ -31,6 +41,6 @@ Copy-Item -LiteralPath ./examples/refa2v.json -Destination ./my-trial.json
 ## 项目和许可证
 
 - [SenseNova Realita 官方实现和模型说明](https://github.com/OpenSenseNova/SenseNova-Realita)。
-- [T8 ComfyUI 节点与 Windows 工作台](https://github.com/T8mars/Comfyui-SenseNova-Realita-T8)。
+- [T8star 的 ComfyUI 节点与 Windows 工作台](https://github.com/T8mars/Comfyui-SenseNova-Realita-T8)。
 - [魔搭 Realita 基础组件](https://modelscope.cn/models/SenseNova/SenseNova-Realita-V1.0)和[魔搭 GGUF 量化权重](https://modelscope.cn/models/lightx2v/SenseNova-Realita-V1.0-GGUF)。
 - [MiniMax H3 权重许可证](https://github.com/T8mars/Comfyui-SenseNova-Realita-T8/blob/main/MiniMax-H3-LICENSE.txt)。下载和使用权重需遵守适用条款。代码以各自仓库许可为准；本仓库只包含安装说明和调用脚本。
